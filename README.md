@@ -38,15 +38,11 @@ const state = {
 
 ## Answers to the brief's questions
 
-### Q1
-
-> If I type 5 letters, hit Backspace twice, and then hold Shift for a capital letter, how does your keydown handler keep the timestamps synced with the actual text? Show me where you handle that in your code.
+### Q1 — If I type 5 letters, hit Backspace twice, and then hold Shift for a capital letter, how does your keydown handler keep the timestamps synced with the actual text? Show me where you handle that in your code.
 
 The invariant is `keyTimes.length === input.value.length`, enforced by `onKeyDown(e)` in `app.js`. After 5 letters, each printable keydown has run its insert branch, so `keyTimes` holds 5 `performance.now()` entries. **Backspace is handled first**, before any other key logic: it calls `e.preventDefault()`, reads `selectionStart`/`selectionEnd`, splices the selected range (or one entry before the caret) out of `state.keyTimes`, mutates `input.value` by the same amount in the same handler, moves the caret and empties `keyTimes` if the value is empty. Because the browser's native deletion is cancelled there is no race between the text and the array — two presses leave 3 entries for 3 characters. Holding **Shift** fires keydowns whose `e.key` is in `MODIFIER_KEYS`, so the handler returns early and pushes nothing. The capital **D** is an ordinary printable keydown (`e.repeat` is false): it splices at the caret and inserts `performance.now()`, leaving 4 entries for `"helD"`. If anything changes the value behind our back (IME, autofill, Delete), `onInputEvent(e)` reconciles with `state.keyTimes.length = Math.min(state.keyTimes.length, input.value.length)`, and repeated keys are stopped in the `e.repeat` branch with `e.preventDefault()`.
 
-### Q2
-
-> Open your scoring function. If the saved gap between two keys is 200ms and I type it in 300ms, what exact score does your code give me, and what changes when I drag the tolerance slider?
+### Q2 — Open your scoring function. If the saved gap between two keys is 200ms and I type it in 300ms, what exact score does your code give me, and what changes when I drag the tolerance slider?
 
 `intervalScore(expected, actual, toleranceMs)` returns `Math.max(0, 1 - Math.abs(actual - expected) / toleranceMs)`. The difference is `|300 − 200| = 100 ms`, so with the default `TOLERANCE_DEFAULT = 150`: `1 − 100/150 = 0.3333…` → for a single-interval attempt `scoreAttempt()` sets `similarityPct = Math.round(100 × mean(perIntervalScores))` = **33%**. The same formula gives **0%** at T=100, **50%** at T=200 and **75%** at T=400. `PASS_MARK = 70` never moves: dragging the slider calls `onToleranceChanged()`, which updates `state.toleranceMs` and the `<output>` label, then `rescoreLastAttempt()` re-runs `scoreAttempt()` on the stored `lastAttempt.actualDeltas` (verdict and bars update, history is not rewritten). In *Normalized* mode `scoreAttempt()` first computes `scale = Σexpected / Σactual`; for 200 vs 300 that is 200/300, the 300 ms actual becomes 200 ms scaled, the difference is 0 and the score is **100%** regardless of tempo.
 

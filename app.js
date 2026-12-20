@@ -142,7 +142,7 @@ function init() {
 function cacheDom() {
   const ids = [
     'tab-enroll', 'tab-verify', 'passphrase', 'passphrase-hint',
-    'form-enroll', 'form-verify', 'enroll-input', 'verify-input',
+    'panel-enroll', 'panel-verify', 'form-enroll', 'form-verify', 'enroll-input', 'verify-input',
     'enroll-pips', 'run-label', 'enroll-error', 'verify-error',
     're-enroll-warning', 'profile-status', 'verify-hint', 'verify-btn',
     'tolerance', 'tolerance-output', 'notice',
@@ -566,8 +566,8 @@ function renderTabs() {
   dom.tabEnroll.tabIndex = enrollActive ? 0 : -1;
   dom.tabVerify.tabIndex = enrollActive ? -1 : 0;
   dom.tabEnroll.textContent = state.profile ? 'Re-enroll' : 'Enroll';
-  dom.formEnroll.hidden = !enrollActive;
-  dom.formVerify.hidden = enrollActive;
+  dom.panelEnroll.hidden = !enrollActive;
+  dom.panelVerify.hidden = enrollActive;
 }
 
 function renderEnroll() {

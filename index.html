@@ -20,8 +20,8 @@
       <h2 class="sr-only" id="instrument-title">CadenceLock controls</h2>
 
       <div class="tabs" role="tablist" aria-label="Mode">
-        <button class="tab" id="tab-enroll" role="tab" aria-selected="true" aria-controls="form-enroll" type="button">Enroll</button>
-        <button class="tab" id="tab-verify" role="tab" aria-selected="false" aria-controls="form-verify" type="button">Verify</button>
+        <button class="tab" id="tab-enroll" role="tab" aria-selected="true" aria-controls="panel-enroll" type="button">Enroll</button>
+        <button class="tab" id="tab-verify" role="tab" aria-selected="false" aria-controls="panel-verify" type="button">Verify</button>
       </div>
 
       <div class="field">
@@ -30,30 +30,34 @@
         <p class="hint" id="passphrase-hint">Edit it, then type it three times to enroll.</p>
       </div>
 
-      <form id="form-enroll" class="mode-panel" role="tabpanel" aria-labelledby="tab-enroll" novalidate>
-        <p class="warning" id="re-enroll-warning" hidden>Recording 3 new runs replaces the saved profile on completion.</p>
-        <label for="enroll-input">Type the passphrase</label>
-        <input id="enroll-input" class="text-input" type="text" data-role="enroll" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it exactly…">
-        <div class="run-meter">
-          <div class="pips" id="enroll-pips" role="img" aria-label="Runs recorded: 0 of 3">
-            <span class="pip" data-run="1"></span>
-            <span class="pip" data-run="2"></span>
-            <span class="pip" data-run="3"></span>
+      <div id="panel-enroll" role="tabpanel" aria-labelledby="tab-enroll">
+        <form id="form-enroll" class="mode-panel" novalidate>
+          <p class="warning" id="re-enroll-warning" hidden>Recording 3 new runs replaces the saved profile on completion.</p>
+          <label for="enroll-input">Type the passphrase</label>
+          <input id="enroll-input" class="text-input" type="text" data-role="enroll" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it exactly…">
+          <div class="run-meter">
+            <div class="pips" id="enroll-pips" role="img" aria-label="Runs recorded: 0 of 3">
+              <span class="pip" data-run="1"></span>
+              <span class="pip" data-run="2"></span>
+              <span class="pip" data-run="3"></span>
+            </div>
+            <p class="run-label mono" id="run-label">Run 0 / 3</p>
           </div>
-          <p class="run-label mono" id="run-label">Run 0 / 3</p>
-        </div>
-        <p class="inline-error" id="enroll-error" role="alert"></p>
-        <button class="btn btn-primary" type="submit">Record run</button>
-      </form>
+          <p class="inline-error" id="enroll-error" role="alert"></p>
+          <button class="btn btn-primary" type="submit">Record run</button>
+        </form>
+      </div>
 
-      <form id="form-verify" class="mode-panel" role="tabpanel" aria-labelledby="tab-verify" hidden novalidate>
-        <p class="profile-status" id="profile-status"></p>
-        <label for="verify-input">Type the passphrase</label>
-        <input id="verify-input" class="text-input" type="text" data-role="verify" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it exactly…">
-        <p class="hint" id="verify-hint">Passphrase: script wars 2026</p>
-        <p class="inline-error" id="verify-error" role="alert"></p>
-        <button class="btn btn-primary" id="verify-btn" type="submit">Verify rhythm</button>
-      </form>
+      <div id="panel-verify" role="tabpanel" aria-labelledby="tab-verify" hidden>
+        <form id="form-verify" class="mode-panel" novalidate>
+          <p class="profile-status" id="profile-status"></p>
+          <label for="verify-input">Type the passphrase</label>
+          <input id="verify-input" class="text-input" type="text" data-role="verify" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it exactly…">
+          <p class="hint" id="verify-hint">Passphrase: script wars 2026</p>
+          <p class="inline-error" id="verify-error" role="alert"></p>
+          <button class="btn btn-primary" id="verify-btn" type="submit">Verify rhythm</button>
+        </form>
+      </div>
 
       <div class="control-group">
         <div class="control-head">
