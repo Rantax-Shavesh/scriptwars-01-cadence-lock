@@ -84,3 +84,10 @@ python -m http.server 8000
 Or just open `index.html` in a browser. (Served over HTTP is recommended so `localStorage` behaves consistently.)
 
 **Deploy notes:** static GitHub Pages from the repository root of `main`; `.nojekyll` is included and every asset path is relative, so the site works from the `/scriptwars-01-cadence-lock/` subpath. No external fonts, images or network requests at runtime.
+
+## More Script Wars 2026 entries
+
+- [PixelReplay](https://rantax-shavesh.github.io/scriptwars-02-pixel-replay/) - 16×16 pixel studio with time-lapse replay
+- [PortalTab (2-Window)](https://rantax-shavesh.github.io/scriptwars-03-portal-tab/) - cross-window physics handoff
+- [LogStream 50K (Lite)](https://rantax-shavesh.github.io/scriptwars-04-logstream-50k/) - zero-jank virtualized log terminal
+- [GateCraft (Lite)](https://rantax-shavesh.github.io/scriptwars-05-gatecraft/) - tick-based logic simulator
